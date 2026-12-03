@@ -5,6 +5,7 @@ function create(api) {
   const electron = require("electron"), { createRuntime } = require("./runtime");
   fs.mkdirSync(api.plugin.dataDir, { recursive: true, mode: 0o700 });
   const runtime = createRuntime(api, electron), chats = new (require("./core/lib/chats").ChatStore)(path.join(api.plugin.dataDir, "chats"));
+  const images=require("./images").createImages(api);
   let companion, service, disposed = false;
   const window = () => electron.BrowserWindow.fromId(api.desktop.hostWindowId());
   const contents = () => electron.webContents.fromId(api.desktop.rendererId());
@@ -73,6 +74,7 @@ function create(api) {
     async startBackground() { await runtime.ensure(); await service.startBackground(); },
     async call(method, input = {}, signal) {
       if (disposed) throw Error("Assistant is closing"); signal?.throwIfAborted();
+      if(method === "assistant.images")return images.call(input,signal);
       if (method === "desktop.preferencesRead") return {};
       if (method === "assistant.access.list") return api.settings.get("chat-access", {});
       if (method === "assistant.access.revoke") { const all = api.settings.get("chat-access", {}); if (typeof input.caller !== "string" || !Object.hasOwn(all, input.caller)) throw Error("Choose a granted plugin"); delete all[input.caller]; api.settings.set("chat-access", all); return { revoked: true }; }

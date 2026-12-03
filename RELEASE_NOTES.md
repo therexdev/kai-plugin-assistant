@@ -21,3 +21,8 @@ Fixes chat streams that stop updating when the model briefly has no output. Canc
 Use KAI Core Beta 0.7.9 or later for the matching shared-model queue, preparation and startup responsiveness fixes. Conversations, provider settings and downloaded voices stay in the same plugin data folder.
 
 This release retains the reviewed universal native payload, external publisher signature and cross-platform native companion checks. No live accounts, microphones or user data are used in release tests.
+# Image generation candidate
+
+Adds Create image to the chat workspace using FLUX.2 klein 4B through KAI credits. One 1024×1024 image costs 17.5 credits; eligible free allowance is used first, then membership and purchased credits. Saved requests recover the same result after an interrupted connection. Prompts and the last image use protected plugin-owned storage when available.
+
+Requires the matching KAI Core `inference-request` SDK transport and the image-enabled credit service. The source change is not a signed plugin release; existing release signatures remain untouched.
