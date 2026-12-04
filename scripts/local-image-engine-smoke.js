@@ -12,7 +12,7 @@ async function main() {
     if (!status.supported) { console.log(JSON.stringify({ skipped: true, reason: status.unavailable, platform: process.platform, arch: process.arch })); return; }
     for (const backend of status.backends) {
       await assets.setup(catalog.models[0].id, backend.id, AbortSignal.timeout(180000), () => {}, probeEngine);
-      console.log(JSON.stringify({ passed: true, platform: process.platform, arch: process.arch, backend: backend.id, version: pins.version, check: "Pinned binary loads and exposes required CLI flags; no image weights or GPU render tested" }));
+      console.log(JSON.stringify({ passed: true, platform: process.platform, arch: process.arch, backend: backend.id, version: pins.version, check: "Pinned binary loads, exposes required CLI flags and detects its CPU backend; no image weights or GPU render tested" }));
     }
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 }

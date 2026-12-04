@@ -115,7 +115,11 @@ function createLocalImages(api, options = {}) {
         if (!allowed) return { canceled: true };
         return start("setup", async (current, taskSignal) => {
           await local.setup(id, backend, taskSignal, value => { current.phase = value.phase === "download" ? "Downloading" : "Preparing files"; progress(current, value); },
-            (engine, cwd, probeSignal) => (options.probeEngine || probeEngine)(engine, cwd, probeSignal));
+            async (engine, cwd, probeSignal, buildKey) => {
+              const devices = await (options.probeEngine || probeEngine)(engine, cwd, probeSignal), compute = buildKey.split("-").at(-1);
+              const available = devices.some(device => compute === "metal" ? /^(?:mtl|metal)/i.test(device.name) : device.name.toLowerCase().startsWith(compute));
+              if (compute !== "cpu" && !available) throw Error(`${compute === "vulkan" ? "Vulkan" : "Metal"} is unavailable on this computer. ${compute === "vulkan" ? "Choose CPU, or update your graphics driver, then use Download / repair." : "Check Metal support and your macOS version before downloading models."}`);
+            });
         });
       } finally { reviewing = false; }
     }

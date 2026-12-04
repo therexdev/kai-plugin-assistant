@@ -13,7 +13,7 @@ The engine adds about 20–48 MB of download plus extracted libraries. Extra dis
 
 Windows x64 offers Vulkan and CPU. Vulkan depends on the graphics device and driver; choose CPU if it cannot start. CPU rendering may take several minutes. The initially reviewed Apple Silicon Metal binary requires **macOS 26+**. Earlier macOS releases and Intel Macs are not enabled in this candidate. These are experimental model/backend choices, not hardware performance guarantees.
 
-Downloads require Local-First or Network mode. Once setup finishes, generation uses installed files and works in Local-Only mode. It performs no credit authorization, remote image request, automatic model download, or fallback to a paid service. Setup verifies the exact engine archive, every native library and each model component against the bundled SHA-256 catalogue. It probes the engine before downloading large weights. Stop leaves public partial weights available for the next explicit setup attempt.
+Downloads require Local-First or Network mode. Once setup finishes, generation uses installed files and works in Local-Only mode. It performs no credit authorization, remote image request, automatic model download, or fallback to a paid service. Setup verifies the exact engine archive, every native library and each model component against the bundled SHA-256 catalogue. Before downloading large weights, it probes the executable, its CPU libraries and the requested GPU backend. Stop leaves public partial weights available for the next explicit setup attempt.
 
 Local rendering waits for already accepted Core work, temporarily pauses new provider work and unloads Core's chat model to free device memory. Other local requests wait and the provider resumes admission afterward. Stopping or closing Core aborts the owned image process and waits for it to exit before releasing resources. This change adds no image-provider registration, image Earn rewards or image network job protocol.
 
@@ -28,6 +28,6 @@ The exact engine is [stable-diffusion.cpp master-1187-5fdf590](https://github.co
 
 ## Author checks and release
 
-Run `npm test`, build the plugin-owned runtime, and run the native smoke. `node scripts/local-image-engine-smoke.js` downloads only the pinned engine on supported Windows/Mac runners and checks real process startup/help. Fixture render tests verify routing, argument validation, cancellation, PNG decoding and encrypted persistence; they do not establish GPU compatibility or image quality.
+Run `npm test`, build the plugin-owned runtime, and run the native smoke. `node scripts/local-image-engine-smoke.js` downloads only the pinned engine on supported Windows/Mac runners and checks real process startup, help and CPU backend discovery. Fixture render tests verify routing, argument validation, cancellation, PNG decoding and encrypted persistence; they do not establish GPU compatibility or image quality.
 
 Publish installers and plugins through the existing verified release/signature workflows. Source branches and the author-only unsigned review artifact are not installable releases. No credit-server or other server update is required for this local phase.

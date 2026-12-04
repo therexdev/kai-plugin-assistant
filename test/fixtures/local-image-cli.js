@@ -3,7 +3,9 @@
 const fs = require("node:fs"), zlib = require("node:zlib");
 const { crc32 } = require("../../plugin/service/local-image-png");
 const args = process.argv.slice(2), value = name => args[args.indexOf(name) + 1];
-if (args.includes("--help")) {
+if (args.includes("--list-devices")) {
+  console.log("CPU\tFixture CPU device");
+} else if (args.includes("--help")) {
   console.log("--diffusion-model --llm --vae --prompt-file --backend --disable-image-metadata --vae-tiling");
 } else {
   const prompt = fs.readFileSync(value("--prompt-file"), "utf8"), output = value("--output");

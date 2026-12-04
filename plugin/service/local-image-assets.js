@@ -156,7 +156,7 @@ function createAssets(api, options = {}) {
     }
     if (platform !== "win32") await fsp.chmod(engine, 0o700);
     signal?.throwIfAborted();
-    if (probeEngine) await probeEngine(engine, final, signal);
+    if (probeEngine) await probeEngine(engine, final, signal, selected.key);
     for (let index = 0; index < row.components.length; index++) {
       const component = row.components[index];
       progress({ phase: "verify", label: component.filename, index: index + 1, count: row.components.length });

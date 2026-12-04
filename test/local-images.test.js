@@ -79,3 +79,15 @@ test("engine startup probe checks the actual child help output before large down
   await probeEngine("fixture", os.tmpdir(), undefined, { spawnImpl: (_engine, args, config) => spawn(process.execPath, [cli, ...args], config) });
   await assert.rejects(probeEngine("fixture", os.tmpdir(), undefined, { spawnImpl: (_engine, _args, config) => spawn(process.execPath, ["-e", "console.log('wrong engine')"], config) }), /does not support/);
 });
+test("setup detects missing GPUs before downloading weights and recognizes Metal's MTL device names", async t => {
+  const f = fixture(t); f.setPrivacy("local-first"); let downloaded = false, selected = "win32-x64-vulkan";
+  f.options.assets.plan = () => ({ selected: { sizeBytes: 1 } });
+  f.options.assets.setup = async (_id, _backend, signal, _progress, probe) => { await probe("fixture", f.dataDir, signal, selected); downloaded = true; };
+  f.options.probeEngine = async () => [{ name: "CPU", description: "CPU" }];
+  const service = createLocalImages(f.api, f.options); t.after(() => service.dispose());
+  await service.call({ action: "setup", model: "test-model", backend: "vulkan" });
+  assert.match((await finish(service)).operation.error, /Choose CPU/); assert.equal(downloaded, false);
+  selected = "darwin-arm64-metal"; f.options.probeEngine = async () => [{ name: "CPU" }, { name: "MTL0", description: "Apple M4" }];
+  await service.call({ action: "setup", model: "test-model", backend: "metal" });
+  assert.equal((await finish(service)).operation.error, null); assert.equal(downloaded, true);
+});

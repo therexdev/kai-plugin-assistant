@@ -48,5 +48,9 @@ async function probeEngine(engine, cwd, signal, options = {}) {
   for (const flag of ["--diffusion-model", "--llm", "--vae", "--prompt-file", "--backend", "--disable-image-metadata", "--vae-tiling"]) {
     if (!help.includes(flag)) throw Error("The installed image engine does not support this model setup. Use Download / repair.");
   }
+  const output = await runEngine(engine, ["--list-devices"], { ...options, cwd, signal: check, capture: true });
+  const devices = output.split(/\r?\n/).map(line => line.split("\t")).filter(row => row.length === 2).map(([name, description]) => ({ name, description }));
+  if (!devices.some(device => device.name.toLowerCase() === "cpu")) throw Error("The image engine could not load its compute libraries. Use Download / repair before downloading model weights.");
+  return devices;
 }
 module.exports = { runEngine, probeEngine };
