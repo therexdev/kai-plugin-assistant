@@ -3,7 +3,7 @@
 // Windows. The parent owns the temporary profile and removes it after exit.
 const fs = require("node:fs/promises"), path = require("node:path"), os = require("node:os"), { spawn } = require("node:child_process");
 async function runNativeSmoke({ electronBinary = process.env.KAI_ASSISTANT_ELECTRON || require("electron"), electronArgs = [], entry = path.join(__dirname, "native-smoke.js"), timeoutMs = 180000 } = {}) {
-  const profile = await fs.mkdtemp(path.join(os.tmpdir(), "kai-assistant-native-"));
+  const profile = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), "kai-assistant-native-"));
   const env = { ...process.env, KAI_ASSISTANT_SMOKE_PROFILE: profile }; delete env.ELECTRON_RUN_AS_NODE;
   let childError, result, cleanupError;
   try {

@@ -4,11 +4,14 @@
   let pending=false;
   const call=input=>window.kai.call("assistant.images",input);
   const show=value=>{if(!value)return;preview.src=value.dataUri;preview.alt=value.prompt;preview.hidden=false;download.href=value.dataUri;download.download=`kai-${value.id}.png`;download.hidden=false;};
-  open.addEventListener("click",async()=>{
-    dialog.showModal();status.textContent="Checking image availability…";generate.disabled=true;
+  const source=document.getElementById("image-source");
+  const load=async()=>{
+    status.textContent="Checking image availability…";generate.disabled=true;
     try{const result=await call({action:"status"});pending=!!result.pending;prompt.value=result.pending?.prompt||"";prompt.disabled=pending;show(result.last);generate.textContent=pending?"Recover saved image":"Generate image";generate.disabled=!pending&&!result.models?.some(m=>m.available);status.textContent=generate.disabled?"Image generation is currently unavailable.":"17.5 credits per image. Free credits first, then membership and purchased credits.";}
     catch(error){status.textContent=error.message;}
-  });
+  };
+  open.addEventListener("click",async()=>{dialog.showModal();if(source?.value!=="local")await load();});
+  source?.addEventListener("change",async()=>{if(source.value==="network")await load();});
   document.getElementById("image-close").addEventListener("click",()=>dialog.close());
   document.getElementById("image-new").addEventListener("click",async()=>{
     if(pending&&!await window.kai.dialogs.confirm("Clear this saved request? Recover it first if the connection was interrupted. Starting another request can generate another billable image."))return;

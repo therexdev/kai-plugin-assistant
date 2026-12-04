@@ -11,7 +11,7 @@ const { pipeline } = require("node:stream/promises");
  * file; the artifact only lands at `dest` after its SHA-256 matches. Used by
  * both the model manager and the runtime provisioner.
  */
-async function downloadFile(url, dest, { sha256, sizeBytes, onProgress, signal, idleMs = 60000 } = {}) {
+async function downloadFile(url, dest, { sha256, sizeBytes, onProgress, signal, idleMs = 60000, fetchImpl = fetch } = {}) {
   if (!/^[0-9a-f]{64}$/i.test(String(sha256 || ""))) {
     throw new Error("downloadFile requires a pinned sha256 — refusing an unverifiable download");
   }
@@ -41,7 +41,7 @@ async function downloadFile(url, dest, { sha256, sizeBytes, onProgress, signal, 
   armIdle();
   let resp;
   try {
-    resp = await fetch(url, { headers, signal: combined, redirect: "follow" });
+    resp = await fetchImpl(url, { headers, signal: combined, redirect: "follow" });
   } catch (e) {
     clearTimeout(idleTimer);
     throw idle.signal.aborted && !signal?.aborted ? stalled() : e;

@@ -213,4 +213,36 @@
   </g></g>
   <g class="kai3d-ledge"><path d="M166 1470H858" stroke="#053971" stroke-width="13" stroke-linecap="round"/><path d="M166 1467H858" stroke="#15c8ff" stroke-width="5" stroke-linecap="round"/></g>
 </svg>
-</template><script src="bridge.js"></script><script src="locales/catalogs.js"></script><script src="locales/core.js"></script><script src="locales/ui.js"></script><script src="i18n.js"></script><script src="core-language.js"></script><script src="markdown.js"></script><script src="audio-wav.js"></script><script src="agents.js"></script><script src="connection-profiles.js"></script><script src="companion-client.js"></script><script src="credit-account.js"></script><script src="network-chat.js"></script><script src="credit-runs.js"></script><script src="desktop-providers.js"></script><script src="brand.js"></script><script src="app-navigation.js"></script><script src="app.js"></script><script src="assistant-extras.js"></script><script src="mascot-launcher.js"></script><script src="plugin.js"></script><script src="sharing-settings.js"></script><dialog id="image-dialog" aria-labelledby="image-title" style="max-width:620px;width:90vw;max-height:90vh;overflow:auto"><h2 id="image-title">Create an image</h2><p>FLUX.2 klein 4B · 1024 × 1024 · 17.5 credits</p><p id="image-status" role="status"></p><img id="image-preview" hidden style="max-width:100%;height:auto" alt="Generated image"><a id="image-save" hidden>Save image</a><form id="image-form"><label for="image-prompt">Describe your image</label><textarea id="image-prompt" rows="4" maxlength="4000" style="width:100%"></textarea><button id="image-generate" type="submit">Generate image</button></form><button id="image-new" type="button">New image request</button><button id="image-close" type="button">Close</button></dialog><script src="images.js"></script></body></html>
+</template><script src="bridge.js"></script><script src="locales/catalogs.js"></script><script src="locales/core.js"></script><script src="locales/ui.js"></script><script src="i18n.js"></script><script src="core-language.js"></script><script src="markdown.js"></script><script src="audio-wav.js"></script><script src="agents.js"></script><script src="connection-profiles.js"></script><script src="companion-client.js"></script><script src="credit-account.js"></script><script src="network-chat.js"></script><script src="credit-runs.js"></script><script src="desktop-providers.js"></script><script src="brand.js"></script><script src="app-navigation.js"></script><script src="app.js"></script><script src="assistant-extras.js"></script><script src="mascot-launcher.js"></script><script src="plugin.js"></script><script src="sharing-settings.js"></script><dialog id="image-dialog" aria-labelledby="image-title" class="image-dialog">
+<h2 id="image-title">Create an image</h2>
+<label for="image-source">Generate with</label>
+<select id="image-source"><option value="local" selected>Local (testing)</option><option value="network">Network (credits)</option></select>
+<section id="local-image-panel">
+<p>Generate on this computer with no KAI credits. Download a model once, then use it offline.</p>
+<p id="local-image-status" role="status" aria-live="polite">Checking local image setup…</p>
+<div class="local-image-options">
+<label>Model<select id="local-image-model"></select></label>
+<label>Compute<select id="local-image-backend"></select></label>
+<label>Size<select id="local-image-size"><option value="512">512 × 512</option><option value="768">768 × 768</option><option value="1024">1024 × 1024</option></select></label>
+<label>Steps<input id="local-image-steps" type="number" min="1" max="12" value="4"></label>
+<label>Seed (optional)<input id="local-image-seed" type="number" min="0" max="2147483647" placeholder="Random"></label>
+</div>
+<p id="local-image-model-info"></p>
+<div class="local-image-actions"><button id="local-image-setup" type="button">Download / repair</button><button id="local-image-folder" type="button">Choose model folder</button></div>
+<p id="local-image-folder-path" class="local-image-path"></p>
+<p class="local-image-hint">Start at 512 × 512. GPU support depends on your graphics driver and available memory. CPU rendering can take several minutes. Keep your computer awake.</p>
+<progress id="local-image-progress" hidden aria-label="Local image progress"></progress>
+<form id="local-image-form">
+<label for="local-image-prompt">Describe your image</label><textarea id="local-image-prompt" rows="4" maxlength="4000" required></textarea>
+<div class="local-image-actions"><button id="local-image-generate" type="submit" disabled>Generate locally</button><button id="local-image-cancel" type="button" hidden>Stop</button></div>
+</form>
+<img id="local-image-preview" hidden alt="Generated image"><p id="local-image-result" hidden></p><a id="local-image-save" hidden>Save image</a>
+</section>
+<section id="image-network-panel" hidden>
+<p>FLUX.2 klein 4B · 1024 × 1024 · 17.5 credits</p><p id="image-status" role="status"></p>
+<img id="image-preview" hidden style="max-width:100%;height:auto" alt="Generated image"><a id="image-save" hidden>Save image</a>
+<form id="image-form"><label for="image-prompt">Describe your image</label><textarea id="image-prompt" rows="4" maxlength="4000" style="width:100%"></textarea><button id="image-generate" type="submit">Generate image</button></form>
+<button id="image-new" type="button">New image request</button>
+</section>
+<button id="image-close" type="button">Close</button>
+</dialog><script src="images.js"></script><script src="local-images.js"></script></body></html>

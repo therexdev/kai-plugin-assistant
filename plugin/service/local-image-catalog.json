@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "engine": "stable-diffusion.cpp",
+  "version": "master-1187-5fdf590",
+  "source": "https://github.com/leejet/stable-diffusion.cpp/tree/master-1187-5fdf590",
+  "builds": {
+    "darwin-arm64-metal": {
+      "label": "Apple GPU \u00b7 Metal (macOS 26+)",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-Darwin-macOS-26.7.2-arm64.zip",
+      "sha256": "ded0806d2fb5e9246787cc3081713b4c47ca847e414099b1e6b1bd9a7ee1234a",
+      "sizeBytes": 47940365,
+      "binPath": "sd-cli",
+      "files": {
+        "boringssl.txt": {
+          "sizeBytes": 13115,
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        "ggml.txt": {
+          "sizeBytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        "libstable-diffusion.dylib": {
+          "sizeBytes": 124828712,
+          "sha256": "3a1040bd9b8819b9c2d8ca939c4976e14aadb1736dd4b6aa81da740b7b733901"
+        },
+        "libwebm.txt": {
+          "sizeBytes": 1496,
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        },
+        "libwebp.txt": {
+          "sizeBytes": 1496,
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        },
+        "sd-cli": {
+          "sizeBytes": 8291656,
+          "sha256": "2e1c66bd24a16da63b1f96038c7d9a6d786cd59748888a240a61731fcb559a5b"
+        },
+        "sd-server": {
+          "sizeBytes": 11940520,
+          "sha256": "02c6d22ca20dbb83f2ff6f3fd7ea68b723320ca892eeed5fc5ab14079fd0bae5"
+        },
+        "stable-diffusion.cpp.txt": {
+          "sizeBytes": 1062,
+          "sha256": "b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee"
+        },
+        "start-server.sh": {
+          "sizeBytes": 1381,
+          "sha256": "3d409c246e2002a8028cac6ca8b67b87a6eab1a1ddcb93f5ebf62c0c92c6991f"
+        },
+        "start-server.bat": {
+          "sizeBytes": 1127,
+          "sha256": "5b30356ccffc41b74843a5136b545db8591eef1672e6b997b7e25399b6e45510"
+        }
+      },
+      "minMacOS": "26.0"
+    },
+    "win32-x64-cpu": {
+      "label": "CPU",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-cpu-x64.zip",
+      "sha256": "25ccaa910d98088cfce650447ba8c526fcb48435ab1c80f4a112bacda2e399cb",
+      "sizeBytes": 20465829,
+      "binPath": "sd-cli.exe",
+      "files": {
+        "boringssl.txt": {
+          "sizeBytes": 13353,
+          "sha256": "86f839d5fd287d9b155ef222ba39ccda32e5515b4573a9a1f35b5db03ff7e0a3"
+        },
+        "ggml-base.dll": {
+          "sizeBytes": 743936,
+          "sha256": "bd3abb1533de191b36e12d6992c49d856f1775ef36796b5261aa096b241fe33d"
+        },
+        "ggml-cpu-alderlake.dll": {
+          "sizeBytes": 992768,
+          "sha256": "665ba8d92632e90ef41e3a56505b90fff51ace1eb1cd6e5788f69c78a91c29bf"
+        },
+        "ggml-cpu-cannonlake.dll": {
+          "sizeBytes": 1038336,
+          "sha256": "185618fc7c79ebe2e4cabf00d6fcec470e677aced3e8956c167e3c56118d3102"
+        },
+        "ggml-cpu-cascadelake.dll": {
+          "sizeBytes": 1039872,
+          "sha256": "ab4691a21b3b984b21c14bedf37ebb7e49d78626b34f8378225b8aa8819e5452"
+        },
+        "ggml-cpu-haswell.dll": {
+          "sizeBytes": 994304,
+          "sha256": "2de57f6d5930acd1fa879885a26a82811762f1b3cd31ad4590054733c31f16b0"
+        },
+        "ggml-cpu-icelake.dll": {
+          "sizeBytes": 1039872,
+          "sha256": "ddb9907d61fe483edbe34d22903b6b4f3fa67582442f50d26b05da3b029a1bbf"
+        },
+        "ggml-cpu-sandybridge.dll": {
+          "sizeBytes": 1014784,
+          "sha256": "5ea6023d446513b8f8b13fd6469758e1a4c2593cf07bc3180688284fa71c1ad7"
+        },
+        "ggml-cpu-skylakex.dll": {
+          "sizeBytes": 1038336,
+          "sha256": "5194122c57a7ea2bffca3bd7d2bbae3f7b939308e1219d69002239ba3114fe63"
+        },
+        "ggml-cpu-sse42.dll": {
+          "sizeBytes": 852992,
+          "sha256": "06e64b81c175ba182e1032aa33d47b16471d66d925f3ea22b0334bb5d76a5de3"
+        },
+        "ggml-cpu-x64.dll": {
+          "sizeBytes": 854016,
+          "sha256": "8cf957e8ad5a5ad346ee3a5f25e7951e1f96159ad01a9a55251b724f96583fed"
+        },
+        "ggml.dll": {
+          "sizeBytes": 58368,
+          "sha256": "36b8c08f5c296801dd1b22f132527e5118e9fcffb8c1142e65da4e5136f03b5a"
+        },
+        "ggml.txt": {
+          "sizeBytes": 1099,
+          "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+        },
+        "libsharpyuv.dll": {
+          "sizeBytes": 24576,
+          "sha256": "7777da0f36ce1bdc2fc4889eebee3078e1467d959ff4f3d1244327a861588c88"
+        },
+        "libwebm.txt": {
+          "sizeBytes": 1526,
+          "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb"
+        },
+        "libwebp.dll": {
+          "sizeBytes": 373248,
+          "sha256": "0594b72d71678f7c8044a7cfdf354b84c015401811c49c7d4a55f08e88e88014"
+        },
+        "libwebp.txt": {
+          "sizeBytes": 1526,
+          "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb"
+        },
+        "libwebpdemux.dll": {
+          "sizeBytes": 20480,
+          "sha256": "e4c0d77a4940574384498eae9ebe2d2a89ce5dc62a3a3036f32ae16dc13d34af"
+        },
+        "libwebpmux.dll": {
+          "sizeBytes": 41984,
+          "sha256": "b3012f15d8d64e18574adc0ab22450a64f4f7cf45bfb1d4fde0ae05563b0e4c0"
+        },
+        "sd-cli.exe": {
+          "sizeBytes": 1943040,
+          "sha256": "667d622d6ba0c81561316250dc468785ed96b925a5a73811fe7793f58f60796b"
+        },
+        "sd-server.exe": {
+          "sizeBytes": 3282944,
+          "sha256": "58d5e25f0d2cac0004612501aed0aea3c384b8eff2b77d028d34dc34ae078e44"
+        },
+        "stable-diffusion.cpp.txt": {
+          "sizeBytes": 1082,
+          "sha256": "4e76049398df734a97db46f3bd4b5cbc460cb5f6bfaf737cdc3d6fbb8ab3de27"
+        },
+        "stable-diffusion.dll": {
+          "sizeBytes": 38645248,
+          "sha256": "0b1dfa89c65a857eb7ae4a7d5828d8a56a6a7e4c6a1de6de171658be025ccea9"
+        },
+        "start-server.bat": {
+          "sizeBytes": 1127,
+          "sha256": "5b30356ccffc41b74843a5136b545db8591eef1672e6b997b7e25399b6e45510"
+        },
+        "start-server.sh": {
+          "sizeBytes": 1381,
+          "sha256": "3d409c246e2002a8028cac6ca8b67b87a6eab1a1ddcb93f5ebf62c0c92c6991f"
+        },
+        "webm.dll": {
+          "sizeBytes": 328192,
+          "sha256": "ee3ad248fd86f9f7a1cb1a18cfa18e4a634bce0a28a8bfb63a63129c514421cd"
+        }
+      }
+    },
+    "win32-x64-vulkan": {
+      "label": "GPU \u00b7 Vulkan",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip",
+      "sha256": "07785ae8fef20da5ed7f604122826d65a9842745a7e76f02e53c539754243080",
+      "sizeBytes": 32492962,
+      "binPath": "sd-cli.exe",
+      "files": {
+        "boringssl.txt": {
+          "sizeBytes": 13353,
+          "sha256": "86f839d5fd287d9b155ef222ba39ccda32e5515b4573a9a1f35b5db03ff7e0a3"
+        },
+        "ggml-base.dll": {
+          "sizeBytes": 743936,
+          "sha256": "2ced93bf9e089869e51959092705ee0eb5c96e9cea1b00cf4fdc18edc32b8b70"
+        },
+        "ggml-cpu-alderlake.dll": {
+          "sizeBytes": 992768,
+          "sha256": "3828c88ae9e713c89727f508afd3b41dc4ccf86f172b093caaecbe9f6ed9a956"
+        },
+        "ggml-cpu-cannonlake.dll": {
+          "sizeBytes": 1038336,
+          "sha256": "be7f06c9b495e0cb86428c96c92b17e07bf1ee80c91a5eae4c8f727584e2a0b1"
+        },
+        "ggml-cpu-cascadelake.dll": {
+          "sizeBytes": 1039872,
+          "sha256": "3bb7fc871f5c50d5e9d8efe7f8203fc85c64fb8f7646af017697b034fbcf042e"
+        },
+        "ggml-cpu-haswell.dll": {
+          "sizeBytes": 994304,
+          "sha256": "42b36c40298072e473da83dd118b6331f14fc20a9e3ca145a66d376d1d2f1731"
+        },
+        "ggml-cpu-icelake.dll": {
+          "sizeBytes": 1039872,
+          "sha256": "4df79457a1222eb00d75ccda92bacfac4a693759e9e93661e42636179d0b81c7"
+        },
+        "ggml-cpu-sandybridge.dll": {
+          "sizeBytes": 1014784,
+          "sha256": "2876142f98d2526db7958d0015cc8046f27b0ce1f3e8496acecc5deca740ceb9"
+        },
+        "ggml-cpu-skylakex.dll": {
+          "sizeBytes": 1038336,
+          "sha256": "4b3e9e47ae2201abe3da4186413fa5a4c80a85da8687c3f5c1115ad852c590ad"
+        },
+        "ggml-cpu-sse42.dll": {
+          "sizeBytes": 852992,
+          "sha256": "a5b70de5aea8d928d897574fd5239e951b6391e6c7179289e333a166a9b6ec3d"
+        },
+        "ggml-cpu-x64.dll": {
+          "sizeBytes": 854016,
+          "sha256": "ce32b8526f9216e2fa3e66933d4e99a58bae71fd452aa0d294977ce68d7f098d"
+        },
+        "ggml-vulkan.dll": {
+          "sizeBytes": 40652288,
+          "sha256": "8a122b1fd14094b85fe63011f419b744e0a1286594359413a6fe19d4a6c09085"
+        },
+        "ggml.dll": {
+          "sizeBytes": 58368,
+          "sha256": "fb64454524aa69bb27df07b3e6deb89075ff94bab1e07156d080fa981014b8b4"
+        },
+        "ggml.txt": {
+          "sizeBytes": 1099,
+          "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+        },
+        "libsharpyuv.dll": {
+          "sizeBytes": 24576,
+          "sha256": "9d29e94be631609ecacf54140c8787177b54f144b7dff29d6fd196f6bb8a9dd2"
+        },
+        "libwebm.txt": {
+          "sizeBytes": 1526,
+          "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb"
+        },
+        "libwebp.dll": {
+          "sizeBytes": 373248,
+          "sha256": "93838a42f95e653c54ef1f591acab3a5a02c05f3af18c5051fe587437d092670"
+        },
+        "libwebp.txt": {
+          "sizeBytes": 1526,
+          "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb"
+        },
+        "libwebpdemux.dll": {
+          "sizeBytes": 20480,
+          "sha256": "8267d88262e6342c1c8fe2a5d5d50a0563ce83a7e41d24d57f26552a79b64a2e"
+        },
+        "libwebpmux.dll": {
+          "sizeBytes": 41984,
+          "sha256": "ceac7e97135da294d189a05dbfc85441b4cb3581365ecee5e6eb5e61b22e85ec"
+        },
+        "sd-cli.exe": {
+          "sizeBytes": 1943040,
+          "sha256": "f2dab153902ad0918c451852cabe307a9556a4215d23da4179b230db8a588f4b"
+        },
+        "sd-server.exe": {
+          "sizeBytes": 3282944,
+          "sha256": "a083e326365e916e59d37410728554da399c3be8b65a1ce55aff44a6038ab9f5"
+        },
+        "stable-diffusion.cpp.txt": {
+          "sizeBytes": 1082,
+          "sha256": "4e76049398df734a97db46f3bd4b5cbc460cb5f6bfaf737cdc3d6fbb8ab3de27"
+        },
+        "stable-diffusion.dll": {
+          "sizeBytes": 39240704,
+          "sha256": "f010a2820ba15418bb70480b5a79770ed3f8f7749d047838f4aa5e258d053380"
+        },
+        "start-server.bat": {
+          "sizeBytes": 1127,
+          "sha256": "5b30356ccffc41b74843a5136b545db8591eef1672e6b997b7e25399b6e45510"
+        },
+        "start-server.sh": {
+          "sizeBytes": 1381,
+          "sha256": "3d409c246e2002a8028cac6ca8b67b87a6eab1a1ddcb93f5ebf62c0c92c6991f"
+        },
+        "webm.dll": {
+          "sizeBytes": 328192,
+          "sha256": "37d8bcddd056534c10c00d16d5d83cb8b0ed5374ccc57de33e761d9cb35936ff"
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "flux2-klein-4b-q4",
+      "label": "FLUX.2 klein 4B \u00b7 Q4",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "steps": 4,
+      "maxSteps": 4,
+      "cfgScale": 1.0,
+      "sampling": "euler",
+      "components": [
+        {
+          "role": "diffusion",
+          "filename": "flux-2-klein-4b-Q4_0.gguf",
+          "url": "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/3b1f5a9dc3abb32238b053aeb3d823c30afdacbd/flux-2-klein-4b-Q4_0.gguf",
+          "sizeBytes": 2460378560,
+          "sha256": "d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4"
+        },
+        {
+          "role": "llm",
+          "filename": "Qwen3-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf",
+          "sizeBytes": 2497281312,
+          "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a"
+        },
+        {
+          "role": "vae",
+          "filename": "flux2-vae.safetensors",
+          "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/vae/flux2-vae.safetensors",
+          "sizeBytes": 336211292,
+          "sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"
+        }
+      ]
+    },
+    {
+      "id": "z-image-turbo-q4",
+      "label": "Z-Image Turbo \u00b7 Q4",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "steps": 8,
+      "maxSteps": 12,
+      "cfgScale": 1.0,
+      "sampling": "euler",
+      "components": [
+        {
+          "role": "diffusion",
+          "filename": "z_image_turbo-Q4_0.gguf",
+          "url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/c61c0e422dc8b541b7548cf33a4ef8302b0f8085/z_image_turbo-Q4_0.gguf",
+          "sizeBytes": 3683370944,
+          "sha256": "2bc57986874c84f7ec6d02d9d7070a53b0029954a0e38a6e1342eb91095572f5"
+        },
+        {
+          "role": "llm",
+          "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "sizeBytes": 2497281120,
+          "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+        },
+        {
+          "role": "vae",
+          "filename": "ae.safetensors",
+          "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+          "sizeBytes": 335304388,
+          "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+        }
+      ]
+    }
+  ]
+}
