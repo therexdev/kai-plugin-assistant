@@ -74,6 +74,9 @@ jobs:
       - run: node --max-old-space-size=4096 scripts/extract-review-payload.js
       - name: Check plugin-owned native dependencies
         run: node scripts/verify-runtime.js
+      - name: Verify reviewed local image engines on supported desktop runners
+        if: runner.os != 'Linux'
+        run: node scripts/local-image-engine-smoke.js
       - name: Configure Linux sandbox
         if: runner.os == 'Linux'
         run: |

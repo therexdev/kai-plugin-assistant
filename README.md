@@ -4,6 +4,8 @@ KAI Assistant is an independently installed native plugin. It owns chat history,
 
 Requires Foundation package schema 2 / API 3 and native API v1. Version 0.3.0 uses a fresh plugin data directory; it does not migrate or change an older Koinos AI profile.
 
+The image testing candidate adds **Create image → Local (testing)** with FLUX.2 klein 4B and Z-Image Turbo. See [setup, hardware limits and data handling](docs/local-images.md). It needs the matching Core local-task SDK update; no server update is needed for local generation.
+
 ## Trust and data
 
 Assistant uses the **native** runtime and requires explicit full computer/application trust. Its UI and floating companion remain sandboxed, but the installed native service itself is not confined from same-user files. Provider credentials and action receipts use OS encryption in Assistant's own data directory. Conversation files also remain in this plugin's directory.

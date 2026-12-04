@@ -6,6 +6,7 @@ function create(api) {
   fs.mkdirSync(api.plugin.dataDir, { recursive: true, mode: 0o700 });
   const runtime = createRuntime(api, electron), chats = new (require("./core/lib/chats").ChatStore)(path.join(api.plugin.dataDir, "chats"));
   const images=require("./images").createImages(api);
+  const localImages = require("./local-images").createLocalImages(api, { electron });
   let companion, service, disposed = false;
   const window = () => electron.BrowserWindow.fromId(api.desktop.hostWindowId());
   const contents = () => electron.webContents.fromId(api.desktop.rendererId());
@@ -75,13 +76,14 @@ function create(api) {
     async call(method, input = {}, signal) {
       if (disposed) throw Error("Assistant is closing"); signal?.throwIfAborted();
       if(method === "assistant.images")return images.call(input,signal);
+      if(method === "assistant.localImages")return localImages.call(input,signal);
       if (method === "desktop.preferencesRead") return {};
       if (method === "assistant.access.list") return api.settings.get("chat-access", {});
       if (method === "assistant.access.revoke") { const all = api.settings.get("chat-access", {}); if (typeof input.caller !== "string" || !Object.hasOwn(all, input.caller)) throw Error("Choose a granted plugin"); delete all[input.caller]; api.settings.set("chat-access", all); return { revoked: true }; }
       await runtime.ensure(); return service.call(method, input, signal);
     },
-    async privacyChanged(mode) { await service.privacyChanged(mode); },
-    async dispose(options) { if (disposed) return; disposed = true; await service.dispose(options); await companion?.stop(); await runtime.dispose(); disposeExport?.(); },
+    async privacyChanged(mode) { await localImages.privacyChanged(mode); await service.privacyChanged(mode); },
+    async dispose(options) { if (disposed) return; disposed = true; await localImages.dispose(); await service.dispose(options); await companion?.stop(); await runtime.dispose(); disposeExport?.(); },
   };
 }
 module.exports = { create };
